@@ -1,0 +1,21 @@
+{
+  "name": "mini-chatgpt-project",
+  "version": "1.0.0",
+  "private": true,
+
+  "scripts": {
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm run dev",
+
+    "ngrok-backend": "ngrok http 5000",
+    "ngrok-frontend": "ngrok http 5173",
+
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+
+    "full": "concurrently -n BACKEND,FRONTEND,NGROK-B,NGROK-F -c green,blue,yellow,magenta \"npm run backend\" \"npm run frontend\" \"npm run ngrok-backend\" \"npm run ngrok-frontend\""
+  },
+
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

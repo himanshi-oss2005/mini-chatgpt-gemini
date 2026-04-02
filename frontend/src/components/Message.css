@@ -1,0 +1,212 @@
+/* 💬 MESSAGE WRAPPER */
+.message {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  animation: fadeIn 0.25s ease;
+}
+
+/* 👤 USER RIGHT */
+.message.user {
+  flex-direction: row-reverse;
+}
+
+/* 🤖 AI LEFT */
+.message.ai {
+  flex-direction: row;
+}
+
+/* 🤖 AVATAR */
+.avatar {
+  font-size: 18px;
+  min-width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* 💬 BUBBLE */
+.bubble {
+  position: relative;
+  max-width: 72%;
+  padding: 14px 16px;
+
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+
+  backdrop-filter: blur(10px);
+  transition: all 0.25s ease;
+}
+
+/* ✨ HOVER */
+.bubble:hover {
+  transform: translateY(-2px);
+}
+
+/* 👤 USER STYLE */
+.message.user .bubble {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #022c22;
+
+  border-bottom-right-radius: 6px;
+
+  box-shadow: 
+    0 6px 20px rgba(34,197,94,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+/* 🤖 AI STYLE */
+.message.ai .bubble {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+
+  border: 1px solid rgba(255,255,255,0.08);
+  border-bottom-left-radius: 6px;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* 🧠 TEXT */
+.bubble p {
+  margin: 0;
+}
+
+/* ⌨️ TYPING */
+.typing-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cursor {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 📋 COPY BUTTON */
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+
+  background: rgba(0,0,0,0.4);
+  border: none;
+  color: #cbd5f5;
+
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: all 0.2s ease;
+}
+
+/* show on hover */
+.bubble:hover .copy-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.copy-btn:hover {
+  background: #38bdf8;
+  color: black;
+}
+
+/* 💻 CODE BLOCK */
+.code-block {
+  margin-top: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+
+  border: 1px solid rgba(255,255,255,0.08);
+  background: #020617;
+
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+}
+
+/* 🔝 CODE HEADER */
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 6px 10px;
+  font-size: 11px;
+
+  background: rgba(255,255,255,0.05);
+  color: #94a3b8;
+
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* 📋 CODE COPY */
+.copy-code-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.copy-code-btn:hover {
+  color: #38bdf8;
+  transform: scale(1.1);
+}
+
+/* 🧾 INLINE CODE */
+.inline-code {
+  background: rgba(255,255,255,0.08);
+  padding: 3px 7px;
+  border-radius: 6px;
+
+  font-size: 13px;
+  font-family: monospace;
+}
+
+/* ✨ ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+
+  .bubble {
+    max-width: 85%;
+    font-size: 13px;
+    padding: 12px;
+  }
+
+  .avatar {
+    font-size: 16px;
+    min-width: 28px;
+    height: 28px;
+  }
+
+  .copy-btn {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+}

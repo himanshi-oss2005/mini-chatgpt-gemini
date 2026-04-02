@@ -1,0 +1,184 @@
+/* 📦 WRAPPER (STICKY BOTTOM) */
+.input-wrapper {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+
+  background: linear-gradient(to top,
+      rgba(2, 6, 23, 0.95),
+      rgba(2, 6, 23, 0.6),
+      transparent);
+
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+/* 🧠 INPUT CONTAINER */
+.input-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  max-width: 900px;
+  margin: auto;
+
+  padding: 10px 12px;
+
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+}
+
+/* ✨ HOVER GLOW */
+.input-container:focus-within {
+  border-color: rgba(34, 197, 94, 0.6);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+}
+
+/* ✍️ TEXTAREA */
+.input-container textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+
+  padding: 10px;
+  border-radius: 10px;
+
+  background: transparent;
+  color: white;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+/* 🧾 PLACEHOLDER */
+.input-container textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* 📎 + 🎤 BUTTONS */
+.icon-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: #cbd5f5;
+
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+/* ✨ HOVER */
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+/* 🔴 MIC ACTIVE */
+.icon-btn.listening {
+  background: #ef4444;
+  color: white;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+  animation: pulse 1.2s infinite;
+}
+
+/* 🔥 MIC ANIMATION */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 1);
+  }
+
+  100% {
+    box-shadow: 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+}
+
+/* 🚀 SEND BUTTON */
+.send-btn {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #022c22;
+
+  border: none;
+  width: 40px;
+  height: 40px;
+
+  border-radius: 10px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+/* ✨ HOVER */
+.send-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+}
+
+/* 🚫 DISABLED */
+.send-btn:disabled {
+  background: #475569;
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 📜 SCROLLBAR */
+.input-container textarea::-webkit-scrollbar {
+  width: 5px;
+}
+
+.input-container textarea::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+
+  .input-wrapper {
+    padding: 8px;
+  }
+
+  .input-container {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .send-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .input-container textarea {
+    font-size: 13px;
+  }
+}

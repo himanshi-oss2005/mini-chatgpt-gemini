@@ -1,0 +1,138 @@
+/* 🌍 APP LAYOUT */
+.app {
+  display: flex;
+  height: 100vh;
+  background: #0b1220;
+  font-family: "Inter", sans-serif;
+
+  overflow: hidden;
+}
+
+/* ✅ MOBILE FIX */
+@media (max-width: 768px) {
+  .app {
+    overflow: auto;
+    /* 🔥 THIS FIXES TOUCH ISSUES */
+  }
+}
+
+/* 📦 SIDEBAR WRAPPER */
+.sidebar-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 260px;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #020617;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+
+  z-index: 2000;
+  /* 🔥 ABOVE EVERYTHING */
+}
+
+/* allow child scroll */
+.sidebar-wrapper>.sidebar {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ✅ Open / Close */
+.sidebar-wrapper.open {
+  transform: translateX(0);
+}
+
+.sidebar-wrapper.closed {
+  transform: translateX(-100%);
+}
+
+/* 💬 CHAT AREA */
+.chat-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: #e2e8f0;
+
+  margin-left: 260px;
+  transition: margin-left 0.3s ease;
+}
+
+/* 🔝 TOP BAR */
+.top-bar {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+
+  background: rgba(2, 6, 23, 0.95);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  position: sticky;
+  top: 0;
+  z-index: 1500;
+}
+
+/* ✨ Title */
+.top-bar h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* 🍔 MENU BUTTON */
+.menu-btn {
+  font-size: 22px;
+  margin-right: 12px;
+  cursor: pointer;
+
+  background: none;
+  border: none;
+  color: #ffffff;
+}
+
+.menu-btn:hover {
+  transform: scale(1.1);
+  color: #38bdf8;
+}
+
+/* 💻 DESKTOP */
+@media (min-width: 768px) {
+  .sidebar-wrapper.open~.chat-container {
+    margin-left: 260px;
+  }
+
+  .sidebar-wrapper.closed~.chat-container {
+    margin-left: 0;
+  }
+}
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+  .chat-container {
+    margin-left: 0;
+  }
+
+  .sidebar-wrapper {
+    width: 240px;
+  }
+}
+
+/* ✨ ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

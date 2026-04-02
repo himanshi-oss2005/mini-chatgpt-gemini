@@ -1,0 +1,86 @@
+/* 🌍 PAGE */
+.shared-container {
+  min-height: 100vh;
+  padding: 30px;
+
+  background: radial-gradient(circle at top, #1e293b, #020617);
+  color: #e2e8f0;
+}
+
+/* 🔗 HEADER */
+.shared-header {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* 📭 EMPTY */
+.empty-msg {
+  text-align: center;
+  color: #94a3b8;
+  margin-top: 40px;
+}
+
+/* 💬 MESSAGE LIST */
+.shared-messages {
+  max-width: 800px;
+  margin: auto;
+}
+
+/* 💬 ROW */
+.shared-row {
+  display: flex;
+  margin-bottom: 16px;
+}
+
+/* 👤 USER */
+.shared-row.user {
+  justify-content: flex-end;
+}
+
+/* 🤖 AI */
+.shared-row.ai {
+  justify-content: flex-start;
+}
+
+/* 💬 BUBBLE */
+.shared-bubble {
+  max-width: 70%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  line-height: 1.5;
+
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.05);
+
+  transition: 0.25s;
+}
+
+/* ✨ HOVER */
+.shared-bubble:hover {
+  transform: translateY(-2px);
+}
+
+/* 👤 USER STYLE */
+.shared-row.user .shared-bubble {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: black;
+  border-bottom-right-radius: 4px;
+}
+
+/* 🤖 AI STYLE */
+.shared-row.ai .shared-bubble {
+  background: rgba(255,255,255,0.05);
+  color: #e2e8f0;
+  border-bottom-left-radius: 4px;
+}
+
+/* 🏷 ROLE LABEL */
+.role {
+  font-size: 12px;
+  display: block;
+  margin-bottom: 4px;
+  color: #94a3b8;
+}
