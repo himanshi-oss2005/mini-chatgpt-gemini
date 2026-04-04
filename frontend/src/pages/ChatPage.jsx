@@ -130,7 +130,8 @@ const ChatPage = ({ user, onLogout }) => {
       abortControllerRef.current = new AbortController();
 
       const response = await fetch(
-        "http://192.168.1.34:5000/api/chat/stream",
+        "http://192.168.1.35:5000/api/chat/stream",
+        "http://192.168.1.35:5173" ,
         {
           method: "POST",
           headers: {
